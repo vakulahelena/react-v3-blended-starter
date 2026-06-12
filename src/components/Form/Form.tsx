@@ -3,9 +3,21 @@ import toast from "react-hot-toast";
 
 import style from "./Form.module.css";
 
-export default function Form() {
+interface FormProps {
+  onSubmit: (value: string) => void;
+}
+
+export default function Form({ onSubmit }: FormProps) {
+  const handleSubmit = (formData: FormData) => {
+    const searchValue = formData.get("search") as string;
+    if (searchValue === "") {
+      toast.error("Error");
+      return;
+    }
+    onSubmit(searchValue);
+  };
   return (
-    <form className={style.form}>
+    <form className={style.form} action={handleSubmit}>
       <input
         className={style.input}
         placeholder="What do you want to write?"
